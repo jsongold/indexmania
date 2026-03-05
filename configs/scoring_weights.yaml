@@ -1,0 +1,27 @@
+# Topic Selection Scoring Weights
+# Used by TopicSelector skill to rank candidate themes
+# Adjusted by Optimizer skill based on video performance
+
+# Core scoring dimensions (must sum to ~1.0 before penalty)
+impact: 0.20              # How significant is the structural tension?
+freshness: 0.15           # Is this timely? Recent signal activity?
+data_availability: 0.15   # Can we find public, recurring data for an index?
+index_feasibility: 0.15   # Can we build a 3-5 component measurable index?
+finance_linkability: 0.15 # Can we connect to 2-4 tradeable assets?
+audience_tension: 0.15    # Does this create emotional/intellectual tension for viewers?
+
+# Penalty
+repetition_penalty: 0.05  # Deducted if theme overlaps with recent topics
+
+# Cooldown rules
+cooldown_days: 14         # Minimum days before a similar theme can be reused
+cooldown_similarity_threshold: 0.7  # How similar themes must be to trigger cooldown (0-1)
+
+# Selection thresholds
+min_score: 0.55           # Minimum score to be eligible for selection
+max_themes_per_run: 7     # Maximum themes to select per pipeline run
+min_themes_per_run: 3     # Minimum themes to target per run
+
+# Theme type diversity
+max_same_type: 2          # Max themes of same type in one run
+max_same_region: 3        # Max themes from same region in one run
